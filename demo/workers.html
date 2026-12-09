@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cari pekerja harian | Demo Forstra Digital</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <meta name="description" content="Demo: saring pekerja harian menurut keahlian, hari, dan jarak. Data contoh."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--ink:#1a2744;--paper:#f4f6fb;--accent:#1a7ab5;--teal:#1e9aa0;--teal-d:#157379;--muted:#4a5872;--line:#c2d3e5;--card:#fff;--warn:#a4481a;--ok:#1d6b45;
+--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;}
+a{color:var(--accent);}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;color:var(--ink);}
+.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.7rem 1rem;background:rgba(244,246,251,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0;}
+.logo img{height:34px;width:34px;}
+.logo .n1{display:block;font-weight:700;font-size:17px;color:#1a2744;line-height:1.1;}
+.logo .n2{display:block;font-weight:300;font-size:9px;color:#1a6fa8;letter-spacing:4px;}
+.top-right{display:flex;align-items:center;gap:.8rem;}
+.back{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:.4rem 0;white-space:nowrap;}
+.back:hover{color:var(--accent);}
+.lang{display:flex;border:1px solid var(--line);}
+.lang button{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;background:transparent;border:0;color:var(--muted);padding:.4rem .6rem;cursor:pointer;min-height:32px;}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff;}
+.wrap{max-width:1000px;margin:0 auto;padding:1.4rem 1rem 6rem;}
+.badge{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);border:1px solid var(--warn);padding:.2rem .6rem;margin-bottom:1rem;background:#fff;}
+.eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d);margin-bottom:.7rem;}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);font-weight:700;margin-bottom:.8rem;}
+h1 em{font-style:italic;color:var(--teal-d);}
+h2{font-size:1.35rem;margin:1.8rem 0 .8rem;}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:1rem;}
+.btn{display:inline-block;background:var(--teal-d);color:#fff;border:0;padding:.75rem 1.4rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;min-height:44px;}
+.btn:hover{background:var(--ink);}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);}
+.btn.ghost:hover{background:var(--ink);color:#fff;}
+.card{background:var(--card);border:1px solid var(--line);padding:1.1rem;}
+.note{font-size:.85rem;color:var(--muted);}
+.wa{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:.45rem;background:#1a7f4b;color:#fff;text-decoration:none;padding:.65rem .95rem;border-radius:999px;font-weight:500;font-size:.9rem;box-shadow:0 4px 14px rgba(26,39,68,.28);}
+.wa:hover{background:#13633a;}
+.wa svg{width:22px;height:22px;fill:#fff;flex:none;}
+footer{border-top:1px solid var(--line);padding:1.5rem 1rem 5rem;display:flex;flex-direction:column;gap:.5rem;text-align:center;align-items:center;}
+.footer-tagline{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.footer-copy{font-size:.8rem;color:var(--muted);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+select{font-family:var(--sans);font-size:1rem;padding:.55rem .6rem;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%;min-height:44px;}
+label{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem;}
+@media(min-width:700px){.topbar{padding:.9rem 2rem;}.wrap{padding:2rem 2rem 6rem;}.logo img{height:38px;width:38px;}}
+.filters{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 14px;}
+@media(min-width:640px){.filters{grid-template-columns:repeat(3,1fr);}}
+.count{color:var(--muted);font-size:14px;margin:0 0 10px;}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr);}}
+.pcard{display:flex;flex-direction:column;gap:8px;}
+.phead{display:flex;align-items:center;gap:12px;}
+.av{width:44px;height:44px;border-radius:50%;background:var(--teal-d);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:15px;flex:none;}
+.pname{font-weight:700;color:var(--ink);line-height:1.3;}
+.dist{color:var(--muted);font-size:13px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:13px;}
+.pcard .btn{align-self:flex-start;}
+.empty{color:var(--muted);}
+.modal{position:fixed;inset:0;background:rgba(26,39,68,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;}
+.modal[hidden]{display:none;}
+.modal .box{background:var(--card);border:1px solid var(--line);max-width:420px;width:100%;padding:20px;}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="/" aria-label="Forstra Digital">
+    <img src="/favicon.svg" alt="" width="34" height="34"/>
+    <span><span class="n1">Forstra</span><span class="n2">DIGITAL</span></span>
+  </a>
+  <div class="top-right">
+    <a class="back" href="index.html" data-id="&larr; Demo" data-en="&larr; Demo">&larr; Demo</a>
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<a href="index.html" class="note" data-id="&larr; Kembali ke semua demo" data-en="&larr; Back to all demos">&larr; Kembali ke semua demo</a>
+<div style="margin-top:.8rem"><div class="badge" data-id="Data contoh" data-en="Sample data">Data contoh</div></div>
+<h1 data-id="Cari pekerja harian" data-en="Find daily workers">Cari pekerja harian</h1>
+<p class="lead" data-id="Butuh pelayan, tukang, atau pembantu untuk beberapa hari? Saring daftar di bawah ini. Semua profil di sini rekaan." data-en="Need a waiter, a tradesperson or a helper for a few days? Filter the list below. All profiles here are made up.">Butuh pelayan, tukang, atau pembantu untuk beberapa hari? Saring daftar di bawah ini. Semua profil di sini rekaan.</p>
+<div class="filters">
+  <div><label for="fSkill" data-id="Keahlian" data-en="Skill">Keahlian</label><select id="fSkill"></select></div>
+  <div><label for="fDay" data-id="Hari" data-en="Day">Hari</label><select id="fDay"></select></div>
+  <div><label for="fDist" data-id="Jarak maksimal" data-en="Max distance">Jarak maksimal</label><select id="fDist"></select></div>
+</div>
+<div class="count" id="count" aria-live="polite"></div>
+<div class="grid" id="grid"></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h3 id="mTitle" data-id="Terima kasih atas minat Anda" data-en="Thanks for your interest">Terima kasih atas minat Anda</h3>
+    <p data-id="Di sistem yang asli, Forstra menghubungi pekerja lebih dulu, lalu menyambungkan Anda kalau pekerja setuju. Di demo ini tidak ada yang dikirim." data-en="In the real system, Forstra contacts the worker first, then connects you if the worker agrees. In this demo nothing is sent.">Di sistem yang asli, Forstra menghubungi pekerja lebih dulu, lalu menyambungkan Anda kalau pekerja setuju. Di demo ini tidak ada yang dikirim.</p>
+    <button type="button" class="btn" id="mClose" data-id="Tutup" data-en="Close">Tutup</button>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="footer-tagline">Execution &middot; Strategy &middot; Growth</div>
+  <div class="footer-copy">&copy; 2025&ndash;2026 Forstra Digital &middot; Jakarta, Indonesia</div>
+</footer>
+<a class="wa" id="waBtn" href="https://wa.me/6281808453737?text=Halo%20Forstra%2C%20saya%20lihat%20demo%20di%20website%20dan%20ingin%20konsultasi." target="_blank" rel="noopener" aria-label="WhatsApp Forstra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.500L4 22v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><span data-id="WhatsApp" data-en="WhatsApp">WhatsApp</span></a>
+<script>
+window.PAGE_TITLES={"id": "Cari pekerja harian | Demo Forstra Digital", "en": "Find daily workers | Forstra Digital demo"};
+
+var LANG='id';
+var WA={id:'Halo Forstra, saya lihat demo di website dan ingin konsultasi.',en:'Hi Forstra, I saw the demos on your website and would like to talk.'};
+var TITLES=window.PAGE_TITLES||{id:document.title,en:document.title};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function T(o){return o[LANG];}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  $$('[data-id]').forEach(function(e){e.innerHTML=e.getAttribute('data-'+LANG);});
+  $$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===LANG?'true':'false');});
+  $('#waBtn').href='https://wa.me/6281808453737?text='+encodeURIComponent(WA[LANG]);
+  document.title=TITLES[LANG];
+  if(window.onLang)window.onLang();
+}
+function setLang(l){
+  LANG=l;
+  try{localStorage.setItem('forstraDemoLang',l);}catch(e){}
+  applyLang();
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+(function(){
+  try{var s=localStorage.getItem('forstraDemoLang');if(s==='en'||s==='id')LANG=s;}catch(e){}
+  $$('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));});});
+})();
+
+
+var SKILLS={
+ pramusaji:{id:'Pramusaji',en:'Waiter'},kasir:{id:'Kasir',en:'Cashier'},barista:{id:'Barista',en:'Barista'},
+ koki:{id:'Asisten koki',en:'Kitchen helper'},cuci:{id:'Cuci piring',en:'Dishwasher'},bersih:{id:'Kebersihan',en:'Cleaning'},
+ batu:{id:'Tukang batu',en:'Mason'},cat:{id:'Tukang cat',en:'Painter'},listrik:{id:'Tukang listrik',en:'Electrician'},sopir:{id:'Sopir',en:'Driver'}};
+var DAYS=[['sen','Senin','Monday'],['sel','Selasa','Tuesday'],['rab','Rabu','Wednesday'],['kam','Kamis','Thursday'],['jum','Jumat','Friday'],['sab','Sabtu','Saturday'],['min','Minggu','Sunday']];
+var WD=['sen','sel','rab','kam','jum'],ALL=['sen','sel','rab','kam','jum','sab','min'];
+var P=[
+ {n:'Siti',l:'R',s:['pramusaji','kasir'],d:WD.concat(['sab']),km:4,x:[3,'Pernah jadi pramusaji di rumah makan dan kafe.','Worked as a waitress in eateries and cafes.']},
+ {n:'Agus',l:'P',s:['cuci','bersih'],d:ALL,km:2,x:[1,'Cuci piring di warung makan dekat rumah.','Washed dishes at a local eatery near home.']},
+ {n:'Yuni',l:'A',s:['barista','kasir'],d:['kam','jum','sab','min'],km:8,x:[2,'Barista di kedai kopi kecil, bisa kopi susu dan seduh manual.','Barista at a small coffee shop, can make milk coffee and manual brew.']},
+ {n:'Wayan',l:'S',s:['koki','cuci'],d:WD.concat(['sab','min']),km:12,x:[4,'Asisten dapur di restoran, biasa menyiapkan bahan.','Kitchen assistant in a restaurant, used to prepping ingredients.']},
+ {n:'Made',l:'P',s:['pramusaji','barista'],d:['jum','sab','min'],km:6,x:[2,'Melayani tamu di kafe dan warung makan.','Served guests at cafes and eateries.']},
+ {n:'Eko',l:'W',s:['bersih','cuci'],d:ALL,km:3,x:[1,'Bersih-bersih toko dan warung.','Cleaned shops and eateries.']},
+ {n:'Fitri',l:'M',s:['kasir','pramusaji'],d:['sab','min'],km:5,x:[0,'Mau belajar dan cepat tanggap.','Keen to learn and quick to pick things up.']},
+ {n:'Tri',l:'H',s:['koki','bersih'],d:['rab','kam','jum','sab','min'],km:9,x:[4,'Bantu masak dan siapkan bahan di rumah makan.','Helped cook and prep ingredients in a restaurant.']},
+ {n:'Budi',l:'S',s:['batu','cat'],d:WD,km:18,x:[6,'Kerja borongan renovasi rumah dan pagar.','Contract work on house and fence renovations.']},
+ {n:'Dedi',l:'K',s:['cat','batu'],d:WD,km:14,x:[4,'Cat tembok dan pasang batu rumah.','Painted walls and laid brick for houses.']},
+ {n:'Hendra',l:'G',s:['listrik'],d:['sel','kam','sab'],km:27,x:[7,'Pasang listrik rumah dan ruko kecil.','Wired houses and small shop units.']},
+ {n:'Slamet',l:'R',s:['listrik','cat'],d:WD,km:19,x:[8,'Pasang listrik dan cat rumah.','Electrical work and house painting.']},
+ {n:'Asep',l:'H',s:['sopir'],d:ALL,km:28,x:[6,'Sopir pribadi, punya SIM A.','Private driver with a car licence (SIM A).']},
+ {n:'Fajar',l:'R',s:['sopir','cat'],d:['jum','sab','min'],km:17,x:[2,'Sopir antar jemput, kadang cat rumah.','Shuttle driver, sometimes paints houses.']},
+ {n:'Rina',l:'W',s:['pramusaji','kasir'],d:['sen','rab','jum','sab'],km:9,x:[3,'Pramusaji dan kasir di rumah makan keluarga.','Waitress and cashier in a family restaurant.']},
+ {n:'Joko',l:'S',s:['batu','koki'],d:WD.concat(['sab']),km:24,x:[5,'Pasang batu dan bantu dapur warung saat sepi proyek.','Laying brick, and helps in a food stall kitchen between projects.']}
+];
+function expLine(p){
+  var y=p.x[0];
+  var a=y===0?{id:'Belum ada pengalaman kerja tetap.',en:'No regular job experience yet.'}:y<1?null:{id:'Pengalaman '+y+' tahun.',en:y+' year'+(y>1?'s':'')+' of experience.'};
+  return a?T(a)+' '+(LANG==='id'?p.x[1]:p.x[2]):(LANG==='id'?p.x[1]:p.x[2]);
+}
+function fillSelects(){
+  var sk=$('#fSkill'),dy=$('#fDay'),ds=$('#fDist');
+  var v1=sk.value||'',v2=dy.value||'',v3=ds.value||'30';
+  var h='<option value="">'+T({id:'Semua keahlian',en:'All skills'})+'</option>';
+  Object.keys(SKILLS).forEach(function(k){h+='<option value="'+k+'">'+esc(T(SKILLS[k]))+'</option>';});
+  sk.innerHTML=h;sk.value=v1;
+  h='<option value="">'+T({id:'Semua hari',en:'Any day'})+'</option>';
+  DAYS.forEach(function(d){h+='<option value="'+d[0]+'">'+(LANG==='id'?d[1]:d[2])+'</option>';});
+  dy.innerHTML=h;dy.value=v2;
+  h='';[5,10,20,30].forEach(function(k){h+='<option value="'+k+'">'+(LANG==='id'?'sampai ':'up to ')+k+' km</option>';});
+  ds.innerHTML=h;ds.value=v3;
+}
+function dayNames(p){
+  if(p.d.length===7)return T({id:'Setiap hari',en:'Every day'});
+  return DAYS.filter(function(d){return p.d.indexOf(d[0])>-1;}).map(function(d){return (LANG==='id'?d[1]:d[2]).slice(0,3);}).join(', ');
+}
+function render(){
+  var s=$('#fSkill').value,d=$('#fDay').value,m=parseInt($('#fDist').value,10);
+  var list=P.filter(function(p){return (!s||p.s.indexOf(s)>-1)&&(!d||p.d.indexOf(d)>-1)&&p.km<=m;}).sort(function(a,b){return a.km-b.km;});
+  $('#count').textContent=list.length+' '+T({id:'pekerja cocok',en:'matching workers'});
+  if(!list.length){$('#grid').innerHTML='<div class="card empty">'+T({id:'Tidak ada yang cocok. Coba jarak yang lebih jauh atau hari lain.',en:'No match. Try a longer distance or another day.'})+'</div>';return;}
+  $('#grid').innerHTML=list.map(function(p,i){
+    return '<article class="card pcard"><div class="phead"><div class="av" aria-hidden="true">'+p.n[0]+p.l+'</div><div><div class="pname">'+esc(p.n)+' '+p.l+'.</div><div class="dist">'+p.km+' km</div></div></div>'
+    +'<div class="chips">'+p.s.map(function(k){return '<span class="chip">'+esc(T(SKILLS[k]))+'</span>';}).join('')+'</div>'
+    +'<p>'+esc(expLine(p))+'</p><p class="note">'+T({id:'Hari bisa kerja: ',en:'Days available: '})+esc(dayNames(p))+'</p>'
+    +'<button type="button" class="btn interest">'+T({id:'Saya tertarik',en:"I'm interested"})+'</button></article>';
+  }).join('');
+}
+['#fSkill','#fDay','#fDist'].forEach(function(s){$(s).addEventListener('change',render);});
+$('#grid').addEventListener('click',function(e){if(e.target.classList.contains('interest')){$('#modal').hidden=false;$('#mClose').focus();}});
+$('#mClose').addEventListener('click',function(){$('#modal').hidden=true;});
+$('#modal').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('#modal').hidden=true;});
+window.onLang=function(){fillSelects();render();};
+
+applyLang();
+</script>
+</body>
+</html>

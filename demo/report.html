@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laporan pasar pagi | Demo Forstra Digital</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <meta name="description" content="Demo: contoh laporan pasar pagi untuk distributor. Berita dan angka rekaan."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--ink:#1a2744;--paper:#f4f6fb;--accent:#1a7ab5;--teal:#1e9aa0;--teal-d:#157379;--muted:#4a5872;--line:#c2d3e5;--card:#fff;--warn:#a4481a;--ok:#1d6b45;
+--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;}
+a{color:var(--accent);}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;color:var(--ink);}
+.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.7rem 1rem;background:rgba(244,246,251,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0;}
+.logo img{height:34px;width:34px;}
+.logo .n1{display:block;font-weight:700;font-size:17px;color:#1a2744;line-height:1.1;}
+.logo .n2{display:block;font-weight:300;font-size:9px;color:#1a6fa8;letter-spacing:4px;}
+.top-right{display:flex;align-items:center;gap:.8rem;}
+.back{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:.4rem 0;white-space:nowrap;}
+.back:hover{color:var(--accent);}
+.lang{display:flex;border:1px solid var(--line);}
+.lang button{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;background:transparent;border:0;color:var(--muted);padding:.4rem .6rem;cursor:pointer;min-height:32px;}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff;}
+.wrap{max-width:1000px;margin:0 auto;padding:1.4rem 1rem 6rem;}
+.badge{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);border:1px solid var(--warn);padding:.2rem .6rem;margin-bottom:1rem;background:#fff;}
+.eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d);margin-bottom:.7rem;}
+h1{font-size:clamp(1.8rem,7vw,2.8rem);font-weight:700;margin-bottom:.8rem;}
+h1 em{font-style:italic;color:var(--teal-d);}
+h2{font-size:1.35rem;margin:1.8rem 0 .8rem;}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:1rem;}
+.btn{display:inline-block;background:var(--teal-d);color:#fff;border:0;padding:.75rem 1.4rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;min-height:44px;}
+.btn:hover{background:var(--ink);}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);}
+.btn.ghost:hover{background:var(--ink);color:#fff;}
+.card{background:var(--card);border:1px solid var(--line);padding:1.1rem;}
+.note{font-size:.85rem;color:var(--muted);}
+.wa{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:.45rem;background:#1a7f4b;color:#fff;text-decoration:none;padding:.65rem .95rem;border-radius:999px;font-weight:500;font-size:.9rem;box-shadow:0 4px 14px rgba(26,39,68,.28);}
+.wa:hover{background:#13633a;}
+.wa svg{width:22px;height:22px;fill:#fff;flex:none;}
+footer{border-top:1px solid var(--line);padding:1.5rem 1rem 5rem;display:flex;flex-direction:column;gap:.5rem;text-align:center;align-items:center;}
+.footer-tagline{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.footer-copy{font-size:.8rem;color:var(--muted);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+select{font-family:var(--sans);font-size:1rem;padding:.55rem .6rem;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%;min-height:44px;}
+label{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem;}
+@media(min-width:700px){.topbar{padding:.9rem 2rem;}.wrap{padding:2rem 2rem 6rem;}.logo img{height:38px;width:38px;}}
+
+.banner{background:#fff6e6;border:1px solid #c98a1b;border-left:6px solid #c98a1b;padding:.8rem 1rem;margin:0 0 1.2rem;font-weight:500;font-size:.95rem;}
+.rhead{border-bottom:2px solid var(--ink);padding-bottom:.6rem;margin-bottom:1rem;}
+.rdate{font-family:var(--mono);font-size:.78rem;color:var(--muted);}
+.news{display:grid;gap:.7rem;}
+.news .card h3{font-size:1.05rem;margin-bottom:.3rem;}
+.news .tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-d);}
+.tw{overflow-x:auto;}
+table.pt{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);min-width:320px;}
+table.pt th{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--muted);padding:.55rem .6rem;border-bottom:1px solid var(--line);}
+table.pt td{padding:.55rem .6rem;border-bottom:1px solid var(--line);font-size:.92rem;}
+table.pt td.num,table.pt th.num{text-align:right;white-space:nowrap;}
+.up{color:var(--warn);font-weight:500;}
+.dn{color:var(--ok);font-weight:500;}
+.fl{color:var(--muted);}
+.chg ul{margin-left:1.2rem;}
+.chg li{margin-bottom:.35rem;}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="/" aria-label="Forstra Digital">
+    <img src="/favicon.svg" alt="" width="34" height="34"/>
+    <span><span class="n1">Forstra</span><span class="n2">DIGITAL</span></span>
+  </a>
+  <div class="top-right">
+    <a class="back" href="index.html" data-id="&larr; Demo" data-en="&larr; Demo">&larr; Demo</a>
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<a href="index.html" class="note" data-id="&larr; Kembali ke semua demo" data-en="&larr; Back to all demos">&larr; Kembali ke semua demo</a>
+<div style="margin-top:.8rem"><div class="badge" data-id="Data contoh" data-en="Sample data">Data contoh</div></div>
+<div class="banner" role="note" data-id="Contoh: berita dan angka di halaman ini rekaan." data-en="Sample: the news and figures on this page are made up.">Contoh: berita dan angka di halaman ini rekaan.</div>
+<div class="rhead">
+  <div class="eyebrow" data-id="Laporan pasar pagi" data-en="Morning market report">Laporan pasar pagi</div>
+  <h1 data-id="Distributor Contoh: ringkasan pagi" data-en="Contoh Distributor: morning summary">Distributor Contoh: ringkasan pagi</h1>
+  <div class="rdate" data-id="Contoh laporan, Selasa 8 Desember 2026, pukul 06.30" data-en="Sample report, Tuesday 8 December 2026, 06:30">Contoh laporan, Selasa 8 Desember 2026, pukul 06.30</div>
+</div>
+<p class="lead" data-id="Setiap pagi laporan seperti ini dikirim otomatis. Isinya dipilih sesuai sektor usaha Anda, jadi tidak perlu membaca puluhan berita." data-en="A report like this goes out automatically every morning. It is chosen for your sector, so you do not have to read dozens of articles.">Setiap pagi laporan seperti ini dikirim otomatis.</p>
+<h2 data-id="Berita sektor" data-en="Sector news">Berita sektor</h2>
+<div class="news" id="news"></div>
+<h2 data-id="Harga barang pokok" data-en="Staple goods prices">Harga barang pokok</h2>
+<div class="tw"><table class="pt"><thead><tr>
+ <th data-id="Barang" data-en="Item">Barang</th><th class="num" data-id="Harga" data-en="Price">Harga</th><th class="num" data-id="Kemarin" data-en="Yesterday">Kemarin</th><th class="num" data-id="Perubahan" data-en="Change">Perubahan</th></tr></thead>
+ <tbody id="prices"></tbody></table></div>
+<h2 data-id="Apa yang berubah" data-en="What changed">Apa yang berubah</h2>
+<div class="card chg"><ul id="chg"></ul></div>
+<p class="note" style="margin-top:1.4rem" data-id="Di sistem yang asli, laporan ini dibuat dari sumber berita sungguhan untuk sektor Anda dan dikirim ke WhatsApp atau email Anda." data-en="In the real system, this report is built from real news sources for your sector and sent to your WhatsApp or email.">Di sistem yang asli, laporan ini dibuat dari sumber berita sungguhan untuk sektor Anda.</p>
+</main>
+<footer>
+  <div class="footer-tagline">Execution &middot; Strategy &middot; Growth</div>
+  <div class="footer-copy">&copy; 2025&ndash;2026 Forstra Digital &middot; Jakarta, Indonesia</div>
+</footer>
+<a class="wa" id="waBtn" href="https://wa.me/6281808453737?text=Halo%20Forstra%2C%20saya%20lihat%20demo%20di%20website%20dan%20ingin%20konsultasi." target="_blank" rel="noopener" aria-label="WhatsApp Forstra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.500L4 22v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><span data-id="WhatsApp" data-en="WhatsApp">WhatsApp</span></a>
+<script>
+window.PAGE_TITLES={"id": "Laporan pasar pagi | Demo Forstra Digital", "en": "Morning market report | Forstra Digital demo"};
+
+var LANG='id';
+var WA={id:'Halo Forstra, saya lihat demo di website dan ingin konsultasi.',en:'Hi Forstra, I saw the demos on your website and would like to talk.'};
+var TITLES=window.PAGE_TITLES||{id:document.title,en:document.title};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function T(o){return o[LANG];}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  $$('[data-id]').forEach(function(e){e.innerHTML=e.getAttribute('data-'+LANG);});
+  $$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===LANG?'true':'false');});
+  $('#waBtn').href='https://wa.me/6281808453737?text='+encodeURIComponent(WA[LANG]);
+  document.title=TITLES[LANG];
+  if(window.onLang)window.onLang();
+}
+function setLang(l){
+  LANG=l;
+  try{localStorage.setItem('forstraDemoLang',l);}catch(e){}
+  applyLang();
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+(function(){
+  try{var s=localStorage.getItem('forstraDemoLang');if(s==='en'||s==='id')LANG=s;}catch(e){}
+  $$('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));});});
+})();
+
+
+var NEWS=[
+ {t:{id:'PT Sumber Pangan Nusantara (rekaan) menaikkan harga minyak goreng',en:'PT Sumber Pangan Nusantara (fictional) raises cooking oil prices'},b:{id:'Perusahaan rekaan ini mengumumkan kenaikan harga grosir minyak goreng 2 liter sebesar Rp 500 mulai pekan ini.',en:'This fictional company announced a Rp 500 rise in the wholesale price of 2-litre cooking oil starting this week.'},g:{id:'Minyak',en:'Oil'}},
+ {t:{id:'Mitra Boga Retail (rekaan) membuka tiga gudang baru',en:'Mitra Boga Retail (fictional) opens three new warehouses'},b:{id:'Rantai toko rekaan ini menambah gudang di tiga kota kecil, sehingga pesanan ke pemasok akan lebih sering dan lebih kecil.',en:'This fictional store chain is adding warehouses in three small towns, so orders to suppliers will be smaller and more frequent.'},g:{id:'Ritel',en:'Retail'}},
+ {t:{id:'Koperasi Tani Makmur (rekaan) melaporkan panen padi lebih baik',en:'Koperasi Tani Makmur (fictional) reports a better rice harvest'},b:{id:'Koperasi rekaan ini memperkirakan pasokan beras naik dalam dua minggu, dan harga bisa melunak.',en:'This fictional cooperative expects rice supply to rise within two weeks, and prices could ease.'},g:{id:'Beras',en:'Rice'}},
+ {t:{id:'Angkutan Laju Jaya (rekaan) mengubah jadwal pengiriman',en:'Laju Jaya Transport (fictional) changes its delivery schedule'},b:{id:'Perusahaan angkutan rekaan ini memindahkan pengiriman antarkota ke malam hari. Barang tiba pagi, bukan sore.',en:'This fictional carrier moves intercity deliveries to the night. Goods arrive in the morning, not the afternoon.'},g:{id:'Logistik',en:'Logistics'}}
+];
+var PR=[
+ [{id:'Beras 5 kg',en:'Rice 5 kg'},74000,75500],[{id:'Minyak goreng 2 L',en:'Cooking oil 2 L'},38500,38000],[{id:'Gula pasir 1 kg',en:'Sugar 1 kg'},17500,17500],
+ [{id:'Telur ayam 1 kg',en:'Eggs 1 kg'},29000,28000],[{id:'Tepung terigu 1 kg',en:'Wheat flour 1 kg'},12500,12500],[{id:'Mi instan, 1 dus (40)',en:'Instant noodles, 1 box (40)'},118000,119500]];
+function money(n){return 'Rp '+n.toLocaleString(LANG==='id'?'id-ID':'en-US');}
+function render(){
+  $('#news').innerHTML=NEWS.map(function(n){return '<article class="card"><div class="tag">'+esc(T(n.g))+'</div><h3>'+esc(T(n.t))+'</h3><p>'+esc(T(n.b))+'</p></article>';}).join('');
+  $('#prices').innerHTML=PR.map(function(p){var d=p[1]-p[2];
+    var c=d>0?'up':d<0?'dn':'fl',a=d>0?'▲ ':d<0?'▼ ':'= ';
+    var txt=d===0?T({id:'tetap',en:'no change'}):a+(d>0?'+':'-')+Math.abs(d).toLocaleString(LANG==='id'?'id-ID':'en-US');
+    return '<tr><td>'+esc(T(p[0]))+'</td><td class="num">'+money(p[1])+'</td><td class="num">'+money(p[2])+'</td><td class="num '+c+'">'+txt+'</td></tr>';}).join('');
+  var L={id:['Minyak goreng naik Rp 500. Kalau stok Anda tipis, pesan lebih awal.','Beras turun Rp 1.500 dan bisa turun lagi dalam dua minggu. Tahan pesanan besar dulu.','Telur naik Rp 1.000 per kilo. Cek harga jual Anda.','Mi instan turun Rp 1.500 per dus.','Pengiriman antarkota sekarang tiba pagi hari.'],
+   en:['Cooking oil is up Rp 500. If your stock is low, order early.','Rice is down Rp 1,500 and may fall again within two weeks. Hold off on big orders.','Eggs are up Rp 1,000 per kilo. Check your selling price.','Instant noodles are down Rp 1,500 per box.','Intercity deliveries now arrive in the morning.']};
+  $('#chg').innerHTML=T(L).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+}
+window.onLang=render;
+
+applyLang();
+</script>
+</body>
+</html>
