@@ -151,10 +151,12 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 
 // name {id,en}, stock, sold per day, unit price
 var IT=[
- [{id:'Beras 5 kg',en:'Rice 5 kg'},12,6,74000],[{id:'Minyak goreng 2 L',en:'Cooking oil 2 L'},9,5,38500],[{id:'Gula pasir 1 kg',en:'Sugar 1 kg'},30,6,17500],
- [{id:'Telur ayam 1 kg',en:'Eggs 1 kg'},8,7,29000],[{id:'Mi instan (bungkus)',en:'Instant noodles (pack)'},160,40,3500],[{id:'Air mineral 600 ml',en:'Mineral water 600 ml'},48,30,4000],
- [{id:'Kopi sachet (renceng)',en:'Coffee sachets (strip)'},45,9,12000],[{id:'Sabun mandi',en:'Bath soap'},40,3,5500],[{id:'Pasta gigi',en:'Toothpaste'},26,1,14000],
- [{id:'Tepung terigu 1 kg',en:'Wheat flour 1 kg'},20,4,12500],[{id:'Susu kental manis',en:'Sweetened condensed milk'},11,1,13500],[{id:'Baterai AA (isi 2)',en:'AA batteries (pack of 2)'},35,0.3,16000]];
+ [{id:"Beras 5 kg",en:"Rice 5 kg"},12,6,74000],
+ [{id:"Minyak goreng 2 L",en:"Cooking oil 2 L"},9,5,38500],
+ [{id:"Gula pasir 1 kg",en:"Sugar 1 kg"},30,6,17500],
+ [{id:"Pasta gigi",en:"Toothpaste"},26,1,14000],
+ [{id:"Baterai AA (isi 2)",en:"AA batteries (pack of 2)"},35,0.3,16000]
+];
 function money(n){return 'Rp '+Math.round(n).toLocaleString(LANG==='id'?'id-ID':'en-US');}
 function days(i){return i[1]/i[2];}
 function st(i){var d=days(i);return d<=3?'low':d<=7?'mid':'ok';}
@@ -162,7 +164,7 @@ var ordered=false;
 function render(){
   var sales=0,low=0;
   IT.forEach(function(i){sales+=i[2]*i[3];if(st(i)==='low')low++;});
-  $('#kSales').textContent=money(sales);$('#kTx').textContent='86';$('#kLow').textContent=low+' '+T({id:'barang',en:'items'});
+  $('#kSales').textContent=money(sales);$('#kTx').textContent='34';$('#kLow').textContent=low+' '+T({id:'barang',en:'items'});
   var lab={low:T({id:'Segera pesan',en:'Order now'}),mid:T({id:'Mulai menipis',en:'Getting low'}),ok:T({id:'Aman',en:'OK'})};
   $('#rows').innerHTML=IT.map(function(i){var s=st(i),d=days(i);
     return '<tr class="r'+s+'"><td>'+esc(T(i[0]))+'</td><td class="num">'+i[1]+'</td><td class="num">'+i[2].toLocaleString(LANG==='id'?'id-ID':'en-US')+'</td><td class="num">'+(d<10?d.toLocaleString(LANG==='id'?'id-ID':'en-US',{minimumFractionDigits:1,maximumFractionDigits:1}):Math.round(d))+'</td><td><span class="flag '+s+'">'+lab[s]+'</span></td></tr>';}).join('');

@@ -145,8 +145,12 @@ var NEWS=[
  {t:{id:'Angkutan Laju Jaya (rekaan) mengubah jadwal pengiriman',en:'Laju Jaya Transport (fictional) changes its delivery schedule'},b:{id:'Perusahaan angkutan rekaan ini memindahkan pengiriman antarkota ke malam hari. Barang tiba pagi, bukan sore.',en:'This fictional carrier moves intercity deliveries to the night. Goods arrive in the morning, not the afternoon.'},g:{id:'Logistik',en:'Logistics'}}
 ];
 var PR=[
- [{id:'Beras 5 kg',en:'Rice 5 kg'},74000,75500],[{id:'Minyak goreng 2 L',en:'Cooking oil 2 L'},38500,38000],[{id:'Gula pasir 1 kg',en:'Sugar 1 kg'},17500,17500],
- [{id:'Telur ayam 1 kg',en:'Eggs 1 kg'},29000,28000],[{id:'Tepung terigu 1 kg',en:'Wheat flour 1 kg'},12500,12500],[{id:'Mi instan, 1 dus (40)',en:'Instant noodles, 1 box (40)'},118000,119500]];
+ [{id:"Beras 5 kg",en:"Rice 5 kg"},74000,75500],
+ [{id:"Minyak goreng 2 L",en:"Cooking oil 2 L"},38500,38000],
+ [{id:"Gula pasir 1 kg",en:"Sugar 1 kg"},17500,17500],
+ [{id:"Telur ayam 1 kg",en:"Eggs 1 kg"},29000,28000],
+ [{id:"Tepung terigu 1 kg",en:"Wheat flour 1 kg"},12500,12500]
+];
 function money(n){return 'Rp '+n.toLocaleString(LANG==='id'?'id-ID':'en-US');}
 function render(){
   $('#news').innerHTML=NEWS.map(function(n){return '<article class="card"><div class="tag">'+esc(T(n.g))+'</div><h3>'+esc(T(n.t))+'</h3><p>'+esc(T(n.b))+'</p></article>';}).join('');

@@ -98,7 +98,7 @@ details.sop .doc{margin-top:.8rem;font-size:.92rem;}
 <h2 data-id="Pilih pertanyaan" data-en="Pick a question">Pilih pertanyaan</h2>
 <div class="qs" id="qs"></div>
 <div class="chat" id="chat" aria-live="polite"></div>
-<p class="note" style="margin-top:1.4rem" data-id="Di sistem yang asli, asisten menjawab pertanyaan apa saja dari dokumen milik usaha Anda sendiri. Di demo ini hanya ada enam pertanyaan tetap." data-en="In the real system, the assistant answers any question from your own business documents. In this demo there are only six fixed questions.">Di sistem yang asli, asisten menjawab pertanyaan apa saja dari dokumen milik usaha Anda sendiri. Di demo ini hanya ada enam pertanyaan tetap.</p>
+<p class="note" style="margin-top:1.4rem" data-id="Di sistem yang asli, asisten menjawab pertanyaan apa saja dari dokumen milik usaha Anda sendiri. Di demo ini hanya ada lima pertanyaan tetap." data-en="In the real system, the assistant answers any question from your own business documents. In this demo there are only five fixed questions.">Di sistem yang asli, asisten menjawab pertanyaan apa saja dari dokumen milik usaha Anda sendiri. Di demo ini hanya ada enam pertanyaan tetap.</p>
 </main>
 <footer>
   <div class="footer-tagline">Execution &middot; Strategy &middot; Growth</div>
@@ -163,10 +163,7 @@ var QA=[
   s:{id:'bagian 4 (Pengembalian uang)',en:'section 4 (Refunds)'}},
  {q:{id:'Bagaimana cara hitung kas saat tutup?',en:'How do we count the cash at closing?'},
   a:{id:['Tutup pukul 22.00 dan cetak laporan penjualan.','Dua orang menghitung uang, cocokkan dengan laporan, catat selisihnya.','Simpan setoran di brankas, lalu kunci pintu.'],en:['Close at 22:00 and print the sales report.','Two people count the cash, match it to the report, and note any difference.','Put the deposit in the safe, then lock up.']},
-  s:{id:'bagian 5 (Tutup kedai dan hitung kas)',en:'section 5 (Closing and cash count)'}},
- {q:{id:'Tamu bilang alergi kacang. Apa yang saya lakukan?',en:'A guest says they are allergic to peanuts. What do I do?'},
-  a:{id:['Beri tahu dapur dan pakai alat yang bersih.','Jangan menebak. Kalau tidak yakin bahan sebuah menu, katakan terus terang kepada tamu.'],en:['Tell the kitchen and use clean tools.','Never guess. If you are not sure what is in a dish, say so to the guest.']},
-  s:{id:'bagian 6 (Alergen)',en:'section 6 (Allergens)'}}
+  s:{id:'bagian 5 (Tutup kedai dan hitung kas)',en:'section 5 (Closing and cash count)'}}
 ];
 var asked=[];
 function money(n){return 'Rp '+n.toLocaleString(LANG==='id'?'id-ID':'en-US');}
