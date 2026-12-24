@@ -21,6 +21,7 @@ The rsync uses `--delete`, so prod is **mirrored** to UAT: anything committed as
 - `index.html` — main Forstra Digital site (homepage, nav, sections keyed by anchor: `#about`, `#approach`, `#services`, `#clients`, `#why`, `#contact`).
 - `ledgerize.html`, `ledgerize-feedback.html`, `ledgerize-gnucash-setup.html`, `ledgerize-privacy.html` — Ledgerize product pages, linked from the main nav.
 - `ledgerize-app-name.js` — single source of truth for the product name. Pages that include this script use `{APP_NAME}` in `<title>` and `data-app-name` attributes instead of hardcoding "Ledgerize", so a future rename only touches this one file.
+- `games/stop-that-mic/`: a small web game with made-up presidents, since 2026-12-24, at Seno's word. Not linked from any page, `noindex`. **On UAT only so far. The next production deploy copies it to `forstradigital.com` too**, so ask Seno and Ferdinand first, or leave the folder out of that deploy.
 - `Porto/` — a third-party HTML theme, kept for reference/asset extraction (`portIndex.html`, its own `readme.md`). Not wired into the live pages; treat as vendor code.
 - `forstra-digital-*.png/svg`, `logo_preview*.png` — brand assets referenced by the HTML pages.
 
